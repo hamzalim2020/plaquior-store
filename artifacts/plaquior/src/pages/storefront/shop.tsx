@@ -1,6 +1,7 @@
 import { StorefrontLayout } from "@/components/storefront/layout";
 import { ProductCard } from "@/components/storefront/product-card";
 import { useListProducts, useListCategories } from "@workspace/api-client-react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -22,9 +23,9 @@ export default function Shop() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   
   const { data: products, isLoading } = useListProducts({
-    categoryId,
-    inStock: inStockOnly ? "true" : null,
-    search: debouncedSearch || null
+    ...(categoryId != null ? { categoryId } : {}),
+    ...(inStockOnly ? { inStock: "true" } : {}),
+    ...(debouncedSearch ? { search: debouncedSearch } : {}),
   });
 
   return (
