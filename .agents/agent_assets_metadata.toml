@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "uGMShZIKSUpIIcSWDb74z"
+uri = "file://artifacts/plaquior/public/placeholder-1.png"
+type = "image"
+title = "Gold necklace jewelry product shot"
+
+[[generated]]
+id = "_XFdf7wlntOfEBCgx8ni2"
+uri = "file://artifacts/plaquior/public/placeholder-2.png"
+type = "image"
+title = "Luxury gold watch product shot"
+
+[[generated]]
+id = "KAoeLuVdQqP-dyX98-I6O"
+uri = "file://artifacts/plaquior/public/placeholder-3.png"
+type = "image"
+title = "Gold ring jewelry product shot"

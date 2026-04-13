@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Plaquior Store"
+version = "1.0.0"
+id = "artifacts/plaquior"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23700
+
+[services.development]
+run = "pnpm --filter @workspace/plaquior run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/plaquior", "run", "build" ]
+publicDir = "artifacts/plaquior/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23700"
+BASE_PATH = "/"
