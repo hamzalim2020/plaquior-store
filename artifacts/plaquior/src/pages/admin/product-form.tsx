@@ -23,8 +23,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ArrowLeft, Plus, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { ImageUploader } from "@/components/admin/image-uploader";
 
 interface ProductFormProps {
   editId?: number;
@@ -48,7 +49,7 @@ export default function ProductForm({ editId }: ProductFormProps) {
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [discountedPrice, setDiscountedPrice] = useState("");
-  const [images, setImages] = useState<string[]>([""]);
+  const [images, setImages] = useState<string[]>([]);
   const [categoryId, setCategoryId] = useState<string>("none");
   const [inStock, setInStock] = useState(true);
   const [featured, setFeatured] = useState(false);
@@ -60,7 +61,7 @@ export default function ProductForm({ editId }: ProductFormProps) {
       setDescription(existingProduct.description ?? "");
       setPrice(String(existingProduct.price));
       setDiscountedPrice(existingProduct.discountedPrice ? String(existingProduct.discountedPrice) : "");
-      setImages(existingProduct.images.length > 0 ? existingProduct.images : [""]);
+      setImages(existingProduct.images.length > 0 ? existingProduct.images : []);
       setCategoryId(existingProduct.categoryId ? String(existingProduct.categoryId) : "none");
       setInStock(existingProduct.inStock);
       setFeatured(existingProduct.featured);
@@ -171,30 +172,7 @@ export default function ProductForm({ editId }: ProductFormProps) {
             </Select>
           </div>
 
-          <div className="space-y-3">
-            <Label>Product Images (URLs)</Label>
-            {images.map((img, i) => (
-              <div key={i} className="flex gap-2">
-                <Input
-                  placeholder="https://..."
-                  value={img}
-                  onChange={(e) => {
-                    const next = [...images];
-                    next[i] = e.target.value;
-                    setImages(next);
-                  }}
-                />
-                {images.length > 1 && (
-                  <Button type="button" size="icon" variant="ghost" onClick={() => setImages(images.filter((_, j) => j !== i))}>
-                    <X className="h-4 w-4" />
-                  </Button>
-                )}
-              </div>
-            ))}
-            <Button type="button" variant="outline" size="sm" onClick={() => setImages([...images, ""])}>
-              <Plus className="h-4 w-4 mr-2" /> Add Image
-            </Button>
-          </div>
+          <ImageUploader images={images} onChange={setImages} />
 
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-3">
