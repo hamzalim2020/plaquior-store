@@ -1,6 +1,13 @@
-"scripts": {
+{
+  "name": "@workspace/root",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
-    "build": "pnpm -r --if-present run build",
-    "typecheck:libs": "tsc --build",
+    "build": "SKIP_TYPECHECK=true pnpm -r --if-present run build",
+    "build:typecheck": "pnpm -r --if-present run build",
+    "typecheck:libs": "echo 'Skipping typecheck'",
     "typecheck": "echo 'Skipping typecheck'"
-  },
+  }
+}

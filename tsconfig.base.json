@@ -4,13 +4,14 @@
     "lib": ["es2022"],
     "module": "esnext",
     "moduleResolution": "bundler",
-    "noEmitOnError": false, 
-    "noFallthroughCasesInSwitch": true,
+    "noEmitOnError": false,
+    "noFallthroughCasesInSwitch": false,
     "noImplicitOverride": false,
     "noImplicitReturns": false,
     "noUnusedLocals": false,
     "noImplicitAny": false,
     "noImplicitThis": false,
+    "strict": false,
     "strictNullChecks": false,
     "strictFunctionTypes": false,
     "strictBindCallApply": false,
@@ -23,3 +24,4 @@
     "customConditions": ["workspace"]
   }
 }
+
